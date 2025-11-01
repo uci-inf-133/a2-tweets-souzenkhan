@@ -7,9 +7,8 @@ class Tweet {
 		this.time = new Date(tweet_time);//, "ddd MMM D HH:mm:ss Z YYYY"
 	}
 
-	//returns either 'live_event', 'achievement', 'completed_event', or 'miscellaneous'
+	//Returns 'live_event', 'achievement', 'completed_event', or 'miscellaneous'
     get source():string {
-        //Identify whether the source is a live event, an achievement, a completed event, or miscellaneous.
         const t = this.text.toLowerCase();
 
         if (t.includes('watch my') || t.includes('live') || t.includes('#rklive')) {
@@ -24,7 +23,7 @@ class Tweet {
         return 'miscellaneous';
     }
 
-    //returns a boolean, whether the text includes any content written by the person tweeting.
+    //Returns a boolean, whether the text includes any content written by the person tweeting
     get written():boolean {
         //Identify whether the tweet is written
         return this.writtenText.trim().length>0;
